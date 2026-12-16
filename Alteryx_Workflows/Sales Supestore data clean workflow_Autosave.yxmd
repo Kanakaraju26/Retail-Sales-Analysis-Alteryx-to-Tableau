@@ -1,0 +1,792 @@
+<?xml version="1.0"?>
+<AlteryxDocument yxmdVer="2025.2" RunE2="T">
+  <Nodes>
+    <Node ToolID="9">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+        <Position x="54" y="78" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Passwords />
+          <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv</File>
+          <FormatSpecificOptions>
+            <CodePage>28591</CodePage>
+            <Delimeter>,</Delimeter>
+            <IgnoreErrors>False</IgnoreErrors>
+            <FieldLen>254</FieldLen>
+            <AllowShareWrite>False</AllowShareWrite>
+            <HeaderRow>True</HeaderRow>
+            <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+            <ImportLine>1</ImportLine>
+          </FormatSpecificOptions>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Superstore_Raw_Dirty.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="Row ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Order ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Order Date" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Ship Date" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Ship Mode" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Customer ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Customer Name" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Segment" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="City" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="State" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Postal Code" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Region" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Product ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Category" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Sub-Category" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Product Name" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Sales" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Quantity" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Discount" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Profit" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+    </Node>
+    <Node ToolID="11">
+      <GuiSettings Plugin="AlteryxSpatialPluginsGui.Summarize.Summarize">
+        <Position x="150" y="78" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="Segment" action="GroupBy" rename="Segment" />
+            <SummarizeField field="Customer ID" action="Count" rename="Count" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxSummarize" />
+    </Node>
+    <Node ToolID="16">
+      <GuiSettings Plugin="AlteryxSpatialPluginsGui.Summarize.Summarize">
+        <Position x="150" y="174" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="Category" action="GroupBy" rename="Category" />
+            <SummarizeField field="Product ID" action="Count" rename="Count" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxSummarize" />
+    </Node>
+    <Node ToolID="19">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+        <Position x="1074" y="198" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <TempFile>C:\Users\Home\AppData\Local\Temp\Alteryx\Engine_16732_d607670c6e92413d96b4f3dfced463a5_\Engine_16732_ea193923f3d0414f9ca326ab4ad8e472~.yxdb</TempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+    </Node>
+    <Node ToolID="20">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Unique.Unique">
+        <Position x="330" y="174" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <UniqueFields>
+            <Field field="Row ID" />
+            <Field field="Order ID" />
+            <Field field="Order Date" />
+            <Field field="Ship Date" />
+            <Field field="Ship Mode" />
+            <Field field="Customer ID" />
+            <Field field="Customer Name" />
+            <Field field="Segment" />
+            <Field field="City" />
+            <Field field="State" />
+            <Field field="Postal Code" />
+            <Field field="Region" />
+            <Field field="Product ID" />
+            <Field field="Category" />
+            <Field field="Sub-Category" />
+            <Field field="Product Name" />
+            <Field field="Sales" />
+            <Field field="Quantity" />
+            <Field field="Discount" />
+            <Field field="Profit" />
+          </UniqueFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxUnique" />
+    </Node>
+    <Node ToolID="21">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DateTime.DateTime">
+        <Position x="522" y="162" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <IsFrom value="False" />
+          <InputFieldName>Ship Date</InputFieldName>
+          <Language>English</Language>
+          <Format>M/dd/yyyy</Format>
+          <OutputFieldName>Ship_Date</OutputFieldName>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Convert Ship Date From:
+Custom</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDateTime" />
+    </Node>
+    <Node ToolID="22">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="426" y="162" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="Replace([Order Date], &quot;-&quot;, &quot;/&quot;)" field="Order Date" size="254" type="V_String" enabled="true" />
+            <FormulaField expression="Replace([Ship Date], &quot;-&quot;, &quot;/&quot;)" field="Ship Date" size="254" type="V_String" enabled="true" />
+            <FormulaField expression="Replace([Sales], &quot;$&quot;, &quot;&quot;)" field="Sales" size="254" type="V_String" enabled="true" />
+            <FormulaField expression="Replace([Profit], &quot;$&quot;, &quot;&quot;)" field="Profit" size="254" type="V_String" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Order Date = Replace([Order Date], "-", "/")
+Ship Date = Replace([Ship Date], "-...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="23">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DateTime.DateTime">
+        <Position x="606" y="162" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <IsFrom value="False" />
+          <InputFieldName>Order Date</InputFieldName>
+          <Language>English</Language>
+          <Format>M/dd/yyyy</Format>
+          <OutputFieldName>Order_Date</OutputFieldName>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Convert Order Date From:
+Custom</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDateTime" />
+    </Node>
+    <Node ToolID="24">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DataCleansePro.DataCleansePro">
+        <Position x="690" y="162" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <RemoveNullRows value="True" />
+          <RemoveNullColumns value="False" />
+          <RemoveTabsLineBreaksAndDuplicates value="True" />
+          <RemoveLeadingAndTrailingWhitespace value="True" />
+          <RemoveAllWhitespaces value="False" />
+          <RemoveHTMLTags value="False" />
+          <RemoveInvisibleCharacters value="False" />
+          <Fields>
+            <Field value="Row ID" selected="True" />
+            <Field value="Order ID" selected="True" />
+            <Field value="Order Date" selected="True" />
+            <Field value="Ship Date" selected="True" />
+            <Field value="Ship Mode" selected="True" />
+            <Field value="Customer ID" selected="True" />
+            <Field value="Customer Name" selected="True" />
+            <Field value="Segment" selected="True" />
+            <Field value="City" selected="True" />
+            <Field value="State" selected="True" />
+            <Field value="Postal Code" selected="True" />
+            <Field value="Region" selected="True" />
+            <Field value="Product ID" selected="True" />
+            <Field value="Category" selected="True" />
+            <Field value="Sub-Category" selected="True" />
+            <Field value="Product Name" selected="True" />
+            <Field value="Sales" selected="True" />
+            <Field value="Quantity" selected="True" />
+            <Field value="Discount" selected="True" />
+            <Field value="Profit" selected="True" />
+            <Field value="Ship_Date" selected="True" />
+            <Field value="Order_Date" selected="True" />
+            <Field value="*Unknown" selected="True" />
+          </Fields>
+          <RemoveLetters value="False" />
+          <RemoveNumbers value="False" />
+          <RemovePunctuation value="False" />
+          <Letters value="" />
+          <Numbers value="" />
+          <Punctuations value="" />
+          <Exceptions value="" />
+          <Checkbox_ReplaceStringColumns value="False" />
+          <Checkbox_ReplaceNumericColumns value="False" />
+          <radioButton_ReplaceNullwithBlanks value="True" />
+          <radioButton_ReplaceBlankswithNulls value="False" />
+          <radioButton_ReplaceNullwithZero value="True" />
+          <radioButton_ReplaceZerowithNulls value="False" />
+          <ReplaceWithBlanks value="False" />
+          <ReplaceWithZero value="False" />
+          <CheckBox_ModifyCase value="True" />
+          <ModifyCase value="lower" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDataCleanse" />
+    </Node>
+    <Node ToolID="25">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="762" y="162" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="True" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="Row ID" selected="False" />
+            <SelectField field="Order ID" selected="True" />
+            <SelectField field="Order Date" selected="False" />
+            <SelectField field="Ship_Date" selected="True" />
+            <SelectField field="Order_Date" selected="True" />
+            <SelectField field="Ship Date" selected="False" />
+            <SelectField field="Ship Mode" selected="True" />
+            <SelectField field="Customer ID" selected="True" />
+            <SelectField field="Customer Name" selected="True" />
+            <SelectField field="Segment" selected="True" />
+            <SelectField field="City" selected="True" />
+            <SelectField field="State" selected="True" />
+            <SelectField field="Postal Code" selected="True" type="Int32" size="4" />
+            <SelectField field="Region" selected="True" />
+            <SelectField field="Product ID" selected="True" />
+            <SelectField field="Category" selected="True" />
+            <SelectField field="Sub-Category" selected="True" />
+            <SelectField field="Product Name" selected="True" />
+            <SelectField field="Sales" selected="True" type="Double" size="8" />
+            <SelectField field="Quantity" selected="True" type="Double" size="8" />
+            <SelectField field="Discount" selected="True" type="Double" size="8" />
+            <SelectField field="Profit" selected="True" type="Double" size="8" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+    </Node>
+    <Node ToolID="12">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+        <Position x="54" y="174" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Passwords />
+          <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv</File>
+          <FormatSpecificOptions>
+            <CodePage>28591</CodePage>
+            <Delimeter>,</Delimeter>
+            <IgnoreErrors>False</IgnoreErrors>
+            <FieldLen>254</FieldLen>
+            <AllowShareWrite>False</AllowShareWrite>
+            <HeaderRow>True</HeaderRow>
+            <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+            <ImportLine>1</ImportLine>
+          </FormatSpecificOptions>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Superstore_Raw_Dirty.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="Row ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Order ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Order Date" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Ship Date" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Ship Mode" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Customer ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Customer Name" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Segment" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="City" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="State" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Postal Code" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Region" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Product ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Category" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Sub-Category" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Product Name" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Sales" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Quantity" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Discount" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Profit" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+    </Node>
+    <Node ToolID="14">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+        <Position x="54" y="270" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Passwords />
+          <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv</File>
+          <FormatSpecificOptions>
+            <CodePage>28591</CodePage>
+            <Delimeter>,</Delimeter>
+            <IgnoreErrors>False</IgnoreErrors>
+            <FieldLen>254</FieldLen>
+            <AllowShareWrite>False</AllowShareWrite>
+            <HeaderRow>True</HeaderRow>
+            <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+            <ImportLine>1</ImportLine>
+          </FormatSpecificOptions>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Superstore_Raw_Dirty.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="Row ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Order ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Order Date" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Ship Date" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Ship Mode" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Customer ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Customer Name" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Segment" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="City" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="State" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Postal Code" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Region" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Product ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Category" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Sub-Category" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Product Name" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Sales" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Quantity" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Discount" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Profit" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+    </Node>
+    <Node ToolID="15">
+      <GuiSettings Plugin="AlteryxSpatialPluginsGui.Summarize.Summarize">
+        <Position x="150" y="270" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="Region" action="GroupBy" rename="Region" />
+            <SummarizeField field="Customer ID" action="Count" rename="Count" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxSummarize" />
+    </Node>
+    <Node ToolID="18">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+        <Position x="222" y="174" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Passwords />
+          <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv</File>
+          <FormatSpecificOptions>
+            <CodePage>28591</CodePage>
+            <Delimeter>,</Delimeter>
+            <IgnoreErrors>False</IgnoreErrors>
+            <FieldLen>254</FieldLen>
+            <AllowShareWrite>False</AllowShareWrite>
+            <HeaderRow>True</HeaderRow>
+            <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+            <ImportLine>1</ImportLine>
+          </FormatSpecificOptions>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Superstore_Raw_Dirty.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="Row ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Order ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Order Date" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Ship Date" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Ship Mode" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Customer ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Customer Name" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Segment" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="City" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="State" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Postal Code" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Region" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Product ID" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Category" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Sub-Category" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Product Name" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Sales" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Quantity" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Discount" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+            <Field name="Profit" size="254" source="File: C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\Superstore_Raw_Dirty.csv" type="V_String" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+    </Node>
+    <Node ToolID="26">
+      <GuiSettings Plugin="AlteryxSpatialPluginsGui.Summarize.Summarize">
+        <Position x="990" y="246" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="Region" action="GroupBy" rename="Region" />
+            <SummarizeField field="Customer ID" action="Count" rename="Count" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxSummarize" />
+    </Node>
+    <Node ToolID="29">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+        <Position x="1074" y="102" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <File MaxRecords="" FileFormat="0">C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\superstore_cleaned.csv</File>
+          <Passwords />
+          <Disable>False</Disable>
+          <FormatSpecificOptions>
+            <LineEndStyle>CRLF</LineEndStyle>
+            <Delimeter>,</Delimeter>
+            <ForceQuotes>False</ForceQuotes>
+            <HeaderRow>True</HeaderRow>
+            <CodePage>28591</CodePage>
+            <WriteBOM>True</WriteBOM>
+            <SuppressBlankFile>False</SuppressBlankFile>
+          </FormatSpecificOptions>
+          <MultiFile value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>superstore_cleaned.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+    </Node>
+    <Node ToolID="30">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+        <Position x="1074" y="294" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <File MaxRecords="" FileFormat="0">C:\Users\Home\Documents\projects\SalesOperationAnalysis_Alteryx\raw_data\reject_rows.csv</File>
+          <Passwords />
+          <Disable>False</Disable>
+          <FormatSpecificOptions>
+            <LineEndStyle>CRLF</LineEndStyle>
+            <Delimeter>,</Delimeter>
+            <ForceQuotes>False</ForceQuotes>
+            <HeaderRow>True</HeaderRow>
+            <CodePage>28591</CodePage>
+            <WriteBOM>True</WriteBOM>
+            <SuppressBlankFile>False</SuppressBlankFile>
+          </FormatSpecificOptions>
+          <MultiFile value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>reject_rows.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+    </Node>
+    <Node ToolID="31">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="930" y="294" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="IF [Sales] &lt;= 0 THEN &quot;Invalid Sales&quot;&#xA;ELSEIF [Quantity] &lt;= 0 THEN &quot;Invalid Quantity&quot;&#xA;ELSEIF [Discount] &lt; 0 OR [Discount] &gt; 1 THEN &quot;Invalid Discount&quot;&#xA;ELSEIF [Ship_Date] &lt; [Order_Date] THEN &quot;Ship Date before Order Date&quot;&#xA;ELSEIF IsNull([Customer ID]) OR [Customer ID] = &quot;&quot; THEN &quot;Missing Customer ID&quot;&#xA;ELSE &quot;OK&quot;&#xA;ENDIF" field="Reject Reason" size="1073741823" type="V_WString" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Reject Reason = IF [Sales] &lt;= 0 THEN "Invalid Sales"
+ELSEIF [Quantity] &lt;= 0 THEN...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="27">
+      <GuiSettings Plugin="AlteryxSpatialPluginsGui.Summarize.Summarize">
+        <Position x="990" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="Category" action="GroupBy" rename="Category" />
+            <SummarizeField field="Product ID" action="Count" rename="Count" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxSummarize" />
+    </Node>
+    <Node ToolID="28">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="834" y="162" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>[Ship_Date] &gt;= [Order_Date]
+AND [Sales] &gt; 0
+AND [Quantity] &gt; 0
+AND (IsNull([Discount]) OR ([Discount] &gt;= 0 AND [Discount] &lt;= 1))
+AND NOT IsNull([Customer ID]) AND [Customer ID] != ""</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>[Ship_Date] &gt;= [Order_Date]
+AND [Sales] &gt; 0
+AND [Quantity] &gt; 0
+AND (IsNull([Disc...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="33">
+      <GuiSettings Plugin="AlteryxGuiToolkit.TextBox.TextBox">
+        <Position x="78" y="42" width="120" height="24" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Text>Before Data Cleaning</Text>
+          <Font name="Arial" size="8.25" style="0" />
+          <TextColor name="Black" />
+          <FillColor name="White" />
+          <Shape shape="0" />
+          <Justification Justification="4" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+    </Node>
+    <Node ToolID="34">
+      <GuiSettings Plugin="AlteryxGuiToolkit.TextBox.TextBox">
+        <Position x="990" y="42" width="120" height="24" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Text>After Data Cleaning</Text>
+          <Font name="Arial" size="8.25" style="0" />
+          <TextColor name="Black" />
+          <FillColor name="White" />
+          <Shape shape="0" />
+          <Justification Justification="4" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection>
+      <Origin ToolID="9" Connection="Output" />
+      <Destination ToolID="11" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="20" Connection="Unique" />
+      <Destination ToolID="22" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="21" Connection="Output" />
+      <Destination ToolID="23" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="22" Connection="Output" />
+      <Destination ToolID="21" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="23" Connection="Output" />
+      <Destination ToolID="24" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="24" Connection="Output" />
+      <Destination ToolID="25" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="25" Connection="Output" />
+      <Destination ToolID="28" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="12" Connection="Output" />
+      <Destination ToolID="16" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="14" Connection="Output" />
+      <Destination ToolID="15" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="18" Connection="Output" />
+      <Destination ToolID="20" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="31" Connection="Output" />
+      <Destination ToolID="30" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="28" Connection="True" />
+      <Destination ToolID="27" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="28" Connection="True" />
+      <Destination ToolID="19" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="28" Connection="True" />
+      <Destination ToolID="26" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="28" Connection="True" />
+      <Destination ToolID="29" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="28" Connection="False" />
+      <Destination ToolID="31" Connection="Input" />
+    </Connection>
+  </Connections>
+  <Properties>
+    <Memory default="True" />
+    <GlobalRecordLimit value="0" />
+    <TempFiles default="True" />
+    <Annotation on="True" includeToolName="False" />
+    <ConvErrorLimit value="10" />
+    <ConvErrorLimit_Stop value="False" />
+    <CancelOnError value="False" />
+    <DisableBrowse value="False" />
+    <EnablePerformanceProfiling value="False" />
+    <RunWithE2 value="True" />
+    <DefaultTZ value="Local" />
+    <PredictiveToolsCodePage value="1252" />
+    <DisableAllOutput value="False" />
+    <ShowAllMacroMessages value="False" />
+    <ShowConnectionStatusIsOn value="True" />
+    <ShowConnectionStatusOnlyWhenRunning value="True" />
+    <ZoomLevel value="0" />
+    <LayoutType>Horizontal</LayoutType>
+    <IsTemplate value="False" />
+    <MetaInfo>
+      <NameIsFileName value="True" />
+      <Name>Sales Supestore data clean workflow_Autosave</Name>
+      <Description />
+      <RootToolName />
+      <ToolVersion />
+      <ToolInDb value="False" />
+      <CategoryName />
+      <SearchTags />
+      <Author />
+      <Company />
+      <Copyright />
+      <DescriptionLink actual="" displayed="" />
+      <Example>
+        <Description />
+        <File />
+      </Example>
+      <WorkflowId value="7eba8f81-54c0-4b1f-83be-5a59d04ac051" />
+      <Telemetry>
+        <PreviousWorkflowId value="bb0a170f-d6e7-4b83-858e-b0b96220e4ce" />
+        <OriginWorkflowId value="08776586-bce6-4eb5-b12d-43332cec2f63" />
+      </Telemetry>
+      <PlatformWorkflowId value="" />
+    </MetaInfo>
+    <Events>
+      <Enabled value="True" />
+    </Events>
+  </Properties>
+</AlteryxDocument>
