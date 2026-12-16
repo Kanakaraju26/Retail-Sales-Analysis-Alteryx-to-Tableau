@@ -3,6 +3,7 @@
 An end-to-end analytics project: a raw, messy sales extract is cleaned, validated and modeled in **Alteryx Designer**, then visualized in two interactive **Tableau Public** dashboards.
 
 **Live dashboard:** [https://public.tableau.com/views/RetailSalesPerformance2014-2017_17974144690350/ExecutiveOverview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link]
+
 **Author:** [Kanakaraju Ponnda] | [https://www.linkedin.com/in/kanakarajuponnda/]
 
 ---
@@ -138,10 +139,10 @@ Retail_Sales_Project/
 
 ## Screenshots
 
-![Alteryx workflow](Images/Alteryx_Workflows1.png)
-![Alteryx workflow](Images/Alteryx_Workflows1.png)
-![Dashboard 1](Images/Executive Overview.png)
-![Dashboard 2](Images/Product and Customer Insights.png)
+![Alteryx workflow](Images/Alteryx_Workflows2.png)
+![Alteryx workflow](Images/Alteryx_Workflows3.png)
+![Dashboard 1](<Images/Executive Overview.png>)
+![Dashboard 2](<Images/Product and Customer Insights.png>)
 
 ## What I Learned
 
